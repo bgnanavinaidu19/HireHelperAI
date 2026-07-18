@@ -1,19 +1,29 @@
 import fitz  # PyMuPDF
 
-def extract_text_from_pdf(pdf_path):
-    """
-    Extracts all text from a PDF resume.
 
-    Args:
-        pdf_path (str): Path to the PDF file.
+def extract_text_from_pdf(pdf_source):
+    """
+    Extract text from a PDF.
+
+    Parameters:
+        pdf_source:
+            - File path (str)
+            - UploadedFile from Streamlit
 
     Returns:
-        str: Extracted text from the PDF.
+        str: Extracted text
     """
 
     text = ""
 
-    document = fitz.open(pdf_path)
+    # If a file path is passed
+    if isinstance(pdf_source, str):
+        document = fitz.open(pdf_source)
+
+    # If an uploaded file is passed
+    else:
+        pdf_bytes = pdf_source.read()
+        document = fitz.open(stream=pdf_bytes, filetype="pdf")
 
     for page in document:
         text += page.get_text()
