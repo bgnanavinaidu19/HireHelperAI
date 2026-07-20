@@ -1,6 +1,6 @@
 """
 modules/hybrid_scorer.py
-Recruiter-Grade Hybrid Scoring Engine with Gatekeeper / Knockout Rules.
+Recruiter-Grade Hybrid Scoring Engine with Dynamic Weighting and Transparent Eligibility Tracking.
 """
 
 from modules.config import logger, DEFAULT_WEIGHTS
@@ -33,9 +33,8 @@ def calculate_hybrid_score(
     - Hard Requirements (default 20%)
     - Bonus/Preferred Skills (default 5%)
     
-    Gatekeeper Rules:
-    - If required skills are active and matched_skills_count == 0: Cap score at 15.0% (Unqualified).
-    - If candidate failed a mandatory hard requirement: Cap score at 40.0% (Weak Match).
+    Calculates weighted hybrid match score across active categories while allowing 
+    hard requirement checks to contribute proportionally without artificial score caps.
     """
 
     logger.info("Calculating Recruiter-Grade Hybrid AI Match Score")
@@ -72,7 +71,6 @@ def calculate_hybrid_score(
     )
 
     if active_total == 0:
-        # Fallback to semantic only if all other categories inactive
         active_categories["semantic"] = True
         active_total = normalized["semantic"]
 
@@ -107,26 +105,13 @@ def calculate_hybrid_score(
         )
 
     raw_final_score = round(final_score, 2)
-    capped_score = raw_final_score
 
-    # Recruiter Gatekeeper Knockout Penalties
-    is_unqualified = False
-    cap_reason = None
-
-    if active_categories.get("skills") and matched_skills_count == 0:
-        is_unqualified = True
-        cap_reason = "Zero required skills matched"
-        capped_score = min(capped_score, 15.0)
-
-    if has_failed_gatekeeper:
-        is_unqualified = True
-        cap_reason = "Failed mandatory eligibility requirements"
-        capped_score = min(capped_score, 40.0)
-
-    result_score = round(capped_score, 2)
+    # Soft warning flag if candidate missed any hard requirement
+    is_unqualified = has_failed_gatekeeper or (active_categories.get("skills") and matched_skills_count == 0)
+    cap_reason = "Unmet Hard Eligibility Criteria" if has_failed_gatekeeper else None
 
     result = {
-        "overall_score": result_score,
+        "overall_score": raw_final_score,
         "raw_score": raw_final_score,
         "is_unqualified": is_unqualified,
         "cap_reason": cap_reason,
@@ -134,6 +119,5 @@ def calculate_hybrid_score(
         "weights": applied_weights,
     }
 
-    logger.info("Final Hybrid Score = %.2f (Raw: %.2f, Gatekeeper Cap: %s)", 
-                result["overall_score"], raw_final_score, cap_reason or "None")
+    logger.info("Final Hybrid Score = %.2f (Raw: %.2f)", result["overall_score"], raw_final_score)
     return result

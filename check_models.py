@@ -15,7 +15,8 @@ print(f"Testing LLM connection with configured model '{LLM_MODEL}' via OpenRoute
 try:
     response = client.chat.completions.create(
         model=LLM_MODEL,
-        messages=[{"role": "user", "content": "Respond with 'API Connection Successful!'"}]
+        messages=[{"role": "user", "content": "Respond with 'API Connection Successful!'"}],
+        max_tokens=50
     )
     print("Response:", response.choices[0].message.content.strip())
 except Exception as e:

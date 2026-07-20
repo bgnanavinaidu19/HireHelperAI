@@ -486,19 +486,17 @@ if menu == "📋 ATS Dashboard":
                 progress_val = max(0.0, min(1.0, float(candidate['hybrid_score']) / 100.0))
                 st.progress(progress_val)
                 
-                req_display = f"{candidate['requirement_score']}%" if candidate.get('has_requirements', True) else "N/A (not specified)"
-                bonus_display = f"{candidate['bonus_score']}%" if candidate.get('has_bonus', True) else "N/A (not specified)"
-                skill_display = f"{candidate['skill_score']}%" if candidate.get('has_skills', True) else "N/A (not specified)"
-                
-                st.markdown(
-                    f"<div class='score-breakdown-bar'>"
-                    f"🧠 <b>Semantic Similarity:</b> <span class='score-highlight-sem'>{candidate['semantic_score']}%</span> &nbsp;|&nbsp; "
-                    f"🛠️ <b>Required Skills:</b> <span class='score-highlight-skl'>{skill_display}</span> &nbsp;|&nbsp; "
-                    f"📋 <b>Hard Requirements:</b> <span class='score-highlight-req'>{req_display}</span> &nbsp;|&nbsp; "
-                    f"🎁 <b>Preferred Skills:</b> <span class='score-highlight-bon'>{bonus_display}</span>"
-                    f"</div>", 
-                    unsafe_allow_html=True
-                )
+                sub_items = [
+                    f"🧠 <b>Semantic Similarity:</b> <span class='score-highlight-sem'>{candidate['semantic_score']}%</span>"
+                ]
+                if candidate.get('has_skills'):
+                    sub_items.append(f"🛠️ <b>Required Skills:</b> <span class='score-highlight-skl'>{candidate['skill_score']}%</span>")
+                if candidate.get('has_requirements'):
+                    sub_items.append(f"📋 <b>Hard Requirements:</b> <span class='score-highlight-req'>{candidate['requirement_score']}%</span>")
+                if candidate.get('has_bonus'):
+                    sub_items.append(f"🎁 <b>Preferred Skills:</b> <span class='score-highlight-bon'>{candidate['bonus_score']}%</span>")
+
+                st.markdown(f"<div class='score-breakdown-bar'>{' &nbsp;|&nbsp; '.join(sub_items)}</div>", unsafe_allow_html=True)
                 
                 st.divider()
                 
@@ -507,24 +505,25 @@ if menu == "📋 ATS Dashboard":
                     st.markdown("##### 🛠️ Key Skills Profile")
                     st.markdown("<span style='color:#C5F86C; font-weight:700; font-size:0.92rem;'>Required Skills Matched:</span>", unsafe_allow_html=True)
                     if candidate["matched_skills"]:
-                        tags = "".join(f"<span class='skill-tag-matched'>{s}</span>" for s in candidate["matched_skills"])
+                        tags = " ".join(f"<span class='skill-tag-matched'>{s}</span>" for s in candidate["matched_skills"])
                         st.markdown(tags, unsafe_allow_html=True)
                     else:
                         st.write("_None matched_")
                         
                     st.markdown("<span style='color:#f87171; font-weight:700; font-size:0.92rem;'>Required Skills Missing:</span>", unsafe_allow_html=True)
                     if candidate["missing_skills"]:
-                        tags = "".join(f"<span class='skill-tag-missing'>{s}</span>" for s in candidate["missing_skills"])
+                        tags = " ".join(f"<span class='skill-tag-missing'>{s}</span>" for s in candidate["missing_skills"])
                         st.markdown(tags, unsafe_allow_html=True)
                     else:
                         st.write("_None missing_")
                         
-                    st.markdown("<span style='color:#c084fc; font-weight:700; font-size:0.92rem;'>Bonus/Preferred Skills Matched:</span>", unsafe_allow_html=True)
                     if candidate.get("matched_preferred"):
-                        tags = "".join(f"<span class='skill-tag-bonus'>{s}</span>" for s in candidate["matched_preferred"])
+                        st.markdown("<span style='color:#c084fc; font-weight:700; font-size:0.92rem;'>Bonus/Preferred Skills Matched:</span>", unsafe_allow_html=True)
+                        tags = " ".join(f"<span class='skill-tag-bonus'>{s}</span>" for s in candidate["matched_preferred"])
                         st.markdown(tags, unsafe_allow_html=True)
-                    else:
-                        st.write("_None matched_")
+                    elif candidate.get("has_bonus"):
+                        st.markdown("<span style='color:#c084fc; font-weight:700; font-size:0.92rem;'>Bonus/Preferred Skills Matched:</span>", unsafe_allow_html=True)
+                        st.markdown("<span style='color:#94a3b8; font-size:0.88rem; font-style:italic;'>No bonus skills matched</span>", unsafe_allow_html=True)
                         
                 with col_d2:
                     st.markdown("##### 📋 Hard Requirements Validation")
@@ -542,10 +541,12 @@ if menu == "📋 ATS Dashboard":
                 st.divider()
                 
                 with st.expander("📝 AI Resume Summary"):
-                    st.markdown(candidate["Summary"])
+                    summary_text = candidate.get("Summary") or candidate.get("summary") or "# 📋 Executive Summary\nSummary evaluation available on dashboard metrics."
+                    st.markdown(summary_text)
                     
                 with st.expander("❓ Tailored Interview Questions"):
-                    st.markdown(candidate["interview_questions"])
+                    interview_text = candidate.get("interview_questions") or candidate.get("Interview Questions") or "### 1. 🛠️ Personalized Technical Questions\n- Walk through key technical projects listed on your resume."
+                    st.markdown(interview_text)
             
         st.divider()
         st.markdown("<h3>📥 Export Screening Reports</h3>", unsafe_allow_html=True)

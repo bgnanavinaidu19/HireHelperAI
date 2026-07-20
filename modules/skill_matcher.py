@@ -1,82 +1,78 @@
 import re
 from modules.config import logger
 
-# Comprehensive recruiter-grade skill aliases
+# Comprehensive recruiter-grade skill alias dictionary
 skill_aliases = {
-    "Java": ["Java", "Core Java", "J2EE"],
+    "Java": ["Java", "Core Java", "J2EE", "Java 8", "Java 11", "Java 17"],
     "Python": ["Python", "Python 3", "Python3", "Py"],
+    "JavaScript": ["JavaScript", "JS", "ES6", "ES6+"],
+    "TypeScript": ["TypeScript", "TS"],
     "C++": ["C++", "CPP"],
-    "C#": ["C#", "C-Sharp", ".NET"],
+    "C#": ["C#", "C-Sharp", ".NET", "ASP.NET"],
+    "Go": ["Go", "Golang"],
+    "Rust": ["Rust"],
+    "PHP": ["PHP"],
+    "Ruby": ["Ruby", "Ruby on Rails", "Rails"],
     "Spring Boot": ["Spring Boot", "SpringBoot", "Spring Framework", "Spring"],
+    "Node.js": ["Node.js", "NodeJS", "Node"],
+    "Express.js": ["Express.js", "ExpressJS", "Express"],
+    "React.js": ["React", "ReactJS", "React.js", "React Native"],
+    "Angular": ["Angular", "AngularJS", "Angular 2+"],
+    "Vue.js": ["Vue", "VueJS", "Vue.js"],
+    "Next.js": ["Next.js", "NextJS", "Next"],
+    "Django": ["Django"],
+    "Flask": ["Flask"],
+    "FastAPI": ["FastAPI"],
     "REST APIs": ["REST API", "REST APIs", "RESTful API", "RESTful APIs", "REST", "Web APIs", "API Development"],
-    "SQL": ["SQL", "MySQL", "PostgreSQL", "Postgres", "SQLite", "T-SQL", "PL/SQL"],
-    "NoSQL": ["NoSQL", "MongoDB", "Mongo", "Cassandra", "DynamoDB"],
-    "AWS": ["AWS", "Amazon Web Services", "EC2", "S3", "Lambda"],
+    "GraphQL": ["GraphQL"],
+    "SQL": ["SQL", "MySQL", "PostgreSQL", "Postgres", "SQLite", "T-SQL", "PL/SQL", "Oracle"],
+    "NoSQL": ["NoSQL", "MongoDB", "Mongo", "Cassandra", "DynamoDB", "CouchDB"],
+    "Redis": ["Redis", "In-Memory Database"],
+    "MongoDB": ["MongoDB", "Mongo"],
+    "AWS": ["AWS", "Amazon Web Services", "EC2", "S3", "Lambda", "DynamoDB", "CloudFormation"],
     "Azure": ["Azure", "Microsoft Azure"],
     "GCP": ["GCP", "Google Cloud", "Google Cloud Platform"],
     "Docker": ["Docker", "Containerization", "Containers"],
     "Kubernetes": ["Kubernetes", "K8s", "Container Orchestration"],
-    "Git": ["Git", "GitHub", "GitLab", "Version Control"],
-    "Linux": ["Linux", "Unix", "Bash", "Shell"],
+    "Git": ["Git", "GitHub", "GitLab", "Bitbucket", "Version Control"],
+    "GitHub": ["GitHub"],
+    "Linux": ["Linux", "Unix", "Bash", "Shell", "Ubuntu"],
     "Microservices": ["Microservices", "Microservice Architecture", "SOA"],
-    "React": ["React", "ReactJS", "React.js", "React Native"],
-    "Angular": ["Angular", "AngularJS", "Angular 2+"],
-    "Vue": ["Vue", "VueJS", "Vue.js"],
-    "Node.js": ["Node.js", "NodeJS", "Node", "Express.js", "Express"],
     "Full Stack Development": ["Full Stack", "Fullstack", "Full Stack Development", "Full Stack Developer", "Full-Stack"],
     "Backend Development": ["Backend", "Back-end", "Backend Development", "Backend Engineer", "Server-Side"],
     "Frontend Development": ["Frontend", "Front-end", "Frontend Development", "Frontend Engineer", "UI/UX"],
     "AI/ML": ["AI/ML", "AI", "ML", "Artificial Intelligence", "Machine Learning", "Deep Learning"],
+    "Machine Learning": ["Machine Learning", "ML", "Supervised Learning", "Unsupervised Learning"],
+    "Deep Learning": ["Deep Learning", "Neural Networks", "CNN", "RNN", "LSTM"],
     "NLP": ["NLP", "Natural Language Processing", "Text Mining", "NLTK", "Spacy"],
-    "Data Science": ["Data Science", "Data Analytics", "Pandas", "NumPy", "Scikit-Learn"],
-    "Semantic Search": ["Semantic Search", "Vector Search", "FAISS", "Embeddings", "Milvus", "Pinecone"],
     "LLM / Transformers": ["LLM", "Transformers", "BERT", "GPT", "Hugging Face", "HuggingFace", "Large Language Models"],
-    "CI/CD": ["CI/CD", "Jenkins", "GitHub Actions", "DevOps"],
-    "System Design": ["System Design", "Scalable Systems", "High Availability", "Distributed Systems"]
+    "Semantic Search": ["Semantic Search", "Vector Search", "FAISS", "Embeddings", "Milvus", "Pinecone", "Chroma"],
+    "Data Science": ["Data Science", "Data Analytics", "Pandas", "NumPy", "Scikit-Learn"],
+    "PyTorch": ["PyTorch", "Torch"],
+    "TensorFlow": ["TensorFlow", "Keras"],
+    "CI/CD": ["CI/CD", "Jenkins", "GitHub Actions", "GitLab CI", "DevOps"],
+    "System Design": ["System Design", "Scalable Systems", "High Availability", "Distributed Systems"],
+    "Data Structures & Algorithms": ["Data Structures", "Algorithms", "DSA", "Data Structures & Algorithms"],
+    "Object-Oriented Programming": ["Object-Oriented Programming", "OOP", "Object Oriented Programming"]
 }
 
 
-def extract_required_skills(job_description):
+def extract_required_skills(text):
     """
-    Extract required skills from the Job Description (Legacy/utility function).
+    Extracts skills mentioned anywhere in the given text by matching against full alias dictionary.
     """
-    required_skills = []
-
+    if not text:
+        return []
+    
+    extracted_skills = []
     for skill, aliases in skill_aliases.items():
         for alias in aliases:
-            if re.search(r"\b" + re.escape(alias) + r"\b", job_description, re.IGNORECASE):
-                required_skills.append(skill)
+            if re.search(r"\b" + re.escape(alias) + r"\b", text, re.IGNORECASE):
+                extracted_skills.append(skill)
                 break
 
-    return required_skills
+    return extracted_skills
 
-
-def match_skills(resume_text, required_skills):
-    """
-    Match resume skills with Job Description skills (Legacy function).
-    """
-    matched = []
-    missing = []
-
-    for skill in required_skills:
-        found = False
-        aliases = skill_aliases.get(skill, [skill])
-        for alias in aliases:
-            if re.search(r"\b" + re.escape(alias) + r"\b", resume_text, re.IGNORECASE):
-                found = True
-                break
-
-        if found:
-            matched.append(skill)
-        else:
-            missing.append(skill)
-
-    return matched, missing
-
-
-# ==========================================
-# Recruiter-Grade Skill Normalization & Matcher
-# ==========================================
 
 def normalize_skill_name(name):
     """
@@ -85,17 +81,22 @@ def normalize_skill_name(name):
     if not name:
         return ""
     
-    cleaned = name.lower().strip()
+    cleaned = str(name).lower().strip()
     cleaned = re.sub(r"[^a-z0-9+#/]", "", cleaned)
     
     synonyms = {
         "nodejs": "node.js",
         "node": "node.js",
-        "expressjs": "node.js",
-        "express": "node.js",
-        "reactjs": "react",
-        "react": "react",
+        "expressjs": "express.js",
+        "express": "express.js",
+        "reactjs": "react.js",
+        "react": "react.js",
+        "reactnative": "react.js",
         "angularjs": "angular",
+        "vuejs": "vue.js",
+        "vue": "vue.js",
+        "nextjs": "next.js",
+        "next": "next.js",
         "springboot": "spring boot",
         "spring": "spring boot",
         "restapi": "rest apis",
@@ -107,9 +108,10 @@ def normalize_skill_name(name):
         "azure": "azure",
         "microsoftazure": "azure",
         "k8s": "kubernetes",
-        "github": "git",
-        "gitlab": "git",
+        "kubernetes": "kubernetes",
+        "github": "github",
         "git": "git",
+        "gitlab": "git",
         "gcp": "gcp",
         "googlecloudplatform": "gcp",
         "ml": "machine learning",
@@ -121,24 +123,25 @@ def normalize_skill_name(name):
         "naturallanguageprocessing": "nlp",
         "fullstack": "full stack development",
         "fullstackdevelopment": "full stack development",
-        "fullstackdeveloper": "full stack development",
         "postgres": "sql",
         "postgresql": "sql",
         "mysql": "sql",
         "sqlite": "sql",
-        "mongodb": "nosql",
+        "mongodb": "mongodb",
+        "mongo": "mongodb",
         "nosql": "nosql",
         "huggingface": "llm / transformers",
         "bert": "llm / transformers",
-        "faiss": "semantic search"
+        "faiss": "semantic search",
+        "dsa": "data structures & algorithms",
+        "datastructures": "data structures & algorithms",
+        "oop": "object-oriented programming",
+        "objectorientedprogramming": "object-oriented programming"
     }
     return synonyms.get(cleaned, cleaned)
 
 
 def _split_compound_skill(skill):
-    """
-    Splits compound skills like 'AI/ML' or 'Full Stack Development / Machine Learning' into sub-components.
-    """
     if not skill:
         return []
     parts = re.split(r"[/,&]| and ", str(skill))
@@ -149,15 +152,12 @@ def _is_single_skill_matched(target_skill, candidate_skills, candidate_norm, can
     target_norm = normalize_skill_name(target_skill)
     target_lower = target_skill.lower().strip()
     
-    # 1. Direct canonical normalized match
     if target_norm and target_norm in candidate_norm:
         return True
         
-    # 2. Direct case-insensitive match
     if target_lower in candidate_lower_set:
         return True
 
-    # 3. Alias dictionary check
     for canonical_name, aliases in skill_aliases.items():
         if target_norm == normalize_skill_name(canonical_name) or target_lower == canonical_name.lower():
             for alias in aliases:
@@ -169,7 +169,6 @@ def _is_single_skill_matched(target_skill, candidate_skills, candidate_norm, can
                     if re.search(r"\b" + re.escape(alias_lower) + r"\b", cand_str):
                         return True
 
-    # 4. Token & Substring / Word Boundary fallback
     if target_norm and len(target_norm) > 2:
         for cand_norm in candidate_norm.keys():
             if target_norm in cand_norm or cand_norm in target_norm:
@@ -184,13 +183,9 @@ def _is_single_skill_matched(target_skill, candidate_skills, candidate_norm, can
 
 
 def _is_skill_matched(target_skill, candidate_skills, candidate_norm, candidate_lower_set):
-    """
-    Checks if a target skill (or any of its compound parts) matches candidate skills.
-    """
     if _is_single_skill_matched(target_skill, candidate_skills, candidate_norm, candidate_lower_set):
         return True
 
-    # If target skill is compound (e.g. 'AI/ML' or 'Full Stack Development'), check if any sub-part matches
     parts = _split_compound_skill(target_skill)
     if len(parts) > 1:
         for p in parts:
