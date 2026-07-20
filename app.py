@@ -26,187 +26,301 @@ if "weights" not in st.session_state:
 if "active_run_id" not in st.session_state:
     st.session_state.active_run_id = None
 
-# ---- Custom CSS for Premium Glassmorphism Theme ----
+# ---- Unified Fresh Canopy (#2D3E2C) & Pure Cyber Mint Lime (#C5F86C) Design System ----
 st.markdown("""
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
 <style>
-    /* Styling overrides */
+    /* Global Reset & Base Deep Fresh Canopy Background */
     html, body, [class*="css"] {
-        font-family: 'Outfit', sans-serif;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        color: #e2f0e0 !important;
     }
     
-    /* Premium Header */
+    .stApp {
+        background-color: #2D3E2C !important;
+    }
+    
+    /* Sidebar Overrides */
+    [data-testid="stSidebar"] {
+        background-color: #1b271c !important;
+        border-right: 1px solid rgba(197, 248, 108, 0.2) !important;
+    }
+    
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
+        color: #C5F86C !important;
+    }
+    
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] span {
+        color: #e2f0e0 !important;
+    }
+    
+    /* Section Headings in Pure Cyber Mint Lime (#C5F86C) */
+    h1, h2, h3 {
+        color: #C5F86C !important;
+        font-family: 'Space Grotesk', sans-serif !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.5px !important;
+    }
+    
+    h4, h5, h6 {
+        color: #C5F86C !important;
+        font-weight: 700 !important;
+    }
+    
+    .stWidgetLabel p {
+        color: #C5F86C !important;
+        font-weight: 700 !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Executive Hero Header Container */
     .hero {
         text-align: center;
-        padding: 2.5rem 1rem;
-        background: linear-gradient(135deg, rgba(0, 191, 165, 0.1), rgba(108, 92, 231, 0.1));
-        border-radius: 16px;
-        margin-bottom: 2rem;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(8px);
-    }
-    .hero h1 {
-        font-size: 3.2rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-        background: linear-gradient(90deg, #00bfa5, #6c5ce7);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-    .hero h2 {
-        font-size: 1.4rem;
-        font-weight: 400;
-        color: #b0b0c0;
-        margin-top: 0;
+        padding: 3.2rem 2rem 2.8rem 2rem;
+        background: #1b271c;
+        border-radius: 20px;
+        margin-bottom: 2.4rem;
+        border: 1.5px solid #C5F86C;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(197, 248, 108, 0.15);
     }
     
-    /* Metrics section */
+    /* Hero Title in Pure Cyber Mint Lime (#C5F86C) */
+    .hero h1 {
+        font-size: 3.6rem;
+        font-weight: 800;
+        margin-bottom: 0.8rem;
+        letter-spacing: -1.2px;
+        line-height: 1.1;
+        color: #C5F86C !important;
+        text-shadow: 0 0 25px rgba(197, 248, 108, 0.45);
+    }
+    
+    .brand-hirehelper {
+        color: #ffffff;
+    }
+    
+    .brand-ai {
+        color: #C5F86C;
+    }
+    
+    /* Subtitle Pill Badge */
+    .hero-subtitle-badge {
+        display: inline-block;
+        background: rgba(197, 248, 108, 0.12);
+        border: 1.5px solid #C5F86C;
+        border-radius: 50px;
+        padding: 8px 24px;
+        color: #C5F86C;
+        font-weight: 600;
+        font-size: 1.02rem;
+        letter-spacing: 0.3px;
+        backdrop-filter: blur(10px);
+    }
+    
+    /* Seamless File Uploader Outer Box */
+    [data-testid="stFileUploader"] {
+        background-color: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+    
+    [data-testid="stFileUploader"] > div {
+        background-color: #1b271c !important;
+        border: 1.5px dashed #C5F86C !important;
+        border-radius: 14px !important;
+        padding: 1.2rem !important;
+    }
+    
+    [data-testid="stFileUploader"] section {
+        background-color: #1b271c !important;
+        border: none !important;
+    }
+    
+    [data-testid="stFileUploader"] section * {
+        color: #C5F86C !important;
+    }
+
+    /* ------------------------------------------------------------- */
+    /* UNIFIED SIGNATURE BUTTON STYLING ACROSS ALL BUTTONS          */
+    /* ------------------------------------------------------------- */
+    .stButton>button,
+    [data-testid="stFileUploader"] button,
+    [data-testid="stDownloadButton"]>button {
+        background: linear-gradient(135deg, #1b271c 0%, #142015 100%) !important;
+        color: #C5F86C !important;
+        font-weight: 800 !important;
+        font-size: 1rem !important;
+        border: 1.5px solid #C5F86C !important;
+        border-radius: 12px !important;
+        padding: 0.75rem 1.8rem !important;
+        box-shadow: 0 4px 15px rgba(197, 248, 108, 0.25) !important;
+        transition: all 0.25s ease !important;
+    }
+    
+    .stButton>button *,
+    .stButton>button span,
+    .stButton>button p,
+    [data-testid="stFileUploader"] button *,
+    [data-testid="stFileUploader"] button span,
+    [data-testid="stFileUploader"] button p,
+    [data-testid="stDownloadButton"]>button *,
+    [data-testid="stDownloadButton"]>button span,
+    [data-testid="stDownloadButton"]>button p {
+        color: #C5F86C !important;
+        font-weight: 800 !important;
+    }
+
+    .stButton>button:hover,
+    [data-testid="stFileUploader"] button:hover,
+    [data-testid="stDownloadButton"]>button:hover {
+        background: #C5F86C !important;
+        color: #1b271c !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 25px rgba(197, 248, 108, 0.5) !important;
+    }
+    
+    .stButton>button:hover *,
+    .stButton>button:hover span,
+    .stButton>button:hover p,
+    [data-testid="stFileUploader"] button:hover *,
+    [data-testid="stFileUploader"] button:hover span,
+    [data-testid="stFileUploader"] button:hover p,
+    [data-testid="stDownloadButton"]>button:hover *,
+    [data-testid="stDownloadButton"]>button:hover span,
+    [data-testid="stDownloadButton"]>button:hover p {
+        color: #1b271c !important;
+    }
+
+    /* Seamless Textarea Styling */
+    .stTextArea textarea {
+        background: #1b271c !important;
+        border: 1.5px solid #C5F86C !important;
+        border-radius: 14px !important;
+        color: #ffffff !important;
+        font-size: 0.95rem !important;
+        font-weight: 500 !important;
+    }
+    
+    .stTextArea textarea:focus {
+        border-color: #ffffff !important;
+        box-shadow: 0 0 0 3px rgba(197, 248, 108, 0.35) !important;
+    }
+
+    /* Metric Cards in Deep Forest Slate (#1f2c1f) */
     .metric-card {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 12px;
-        padding: 1.2rem;
+        background: #1f2c1f;
+        border: 1px solid rgba(197, 248, 108, 0.3);
+        border-top: 4px solid #C5F86C;
+        border-radius: 16px;
+        padding: 1.4rem;
         text-align: center;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
     }
+    
     .metric-val {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #00bfa5;
+        font-family: 'Space Grotesk', sans-serif !important;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #C5F86C;
+        text-shadow: 0 0 16px rgba(197, 248, 108, 0.35);
     }
+    
     .metric-label {
-        font-size: 0.9rem;
-        color: #a0a0b0;
+        font-size: 0.82rem;
+        color: #b4d4b2;
+        font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 1px;
+        margin-top: 6px;
     }
     
-    /* Glassmorphic Cards */
-    .card {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 16px;
-        padding: 1.8rem;
-        margin-bottom: 1.8rem;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
-        backdrop-filter: blur(8px);
-        transition: transform 0.3s, border 0.3s;
-    }
-    .card:hover {
-        transform: translateY(-2px);
-        border: 1px solid rgba(0, 191, 165, 0.3);
-    }
-    
-    /* Badges */
-    .badge-excellent {
-        background: rgba(0, 191, 165, 0.15);
-        color: #00bfa5;
-        border: 1px solid #00bfa5;
-        padding: 3px 10px;
-        border-radius: 8px;
-        font-weight: 600;
-    }
-    .badge-good {
-        background: rgba(255, 171, 0, 0.15);
-        color: #ffab00;
-        border: 1px solid #ffab00;
-        padding: 3px 10px;
-        border-radius: 8px;
-        font-weight: 600;
-    }
-    .badge-average {
-        background: rgba(255, 110, 64, 0.15);
-        color: #ff6e40;
-        border: 1px solid #ff6e40;
-        padding: 3px 10px;
-        border-radius: 8px;
-        font-weight: 600;
-    }
-    .badge-weak {
-        background: rgba(255, 23, 68, 0.15);
-        color: #ff1744;
-        border: 1px solid #ff1744;
-        padding: 3px 10px;
-        border-radius: 8px;
-        font-weight: 600;
-    }
-    
-    /* Skills styling */
+    /* Clean Skill Badges */
     .skill-tag-matched {
         display: inline-block;
-        background: rgba(0, 191, 165, 0.1);
-        color: #00bfa5;
-        border: 1px solid rgba(0, 191, 165, 0.2);
-        padding: 4px 10px;
-        border-radius: 6px;
+        background: rgba(197, 248, 108, 0.15);
+        color: #C5F86C;
+        border: 1px solid rgba(197, 248, 108, 0.4);
+        padding: 5px 12px;
+        border-radius: 8px;
         margin: 3px;
         font-size: 0.85rem;
+        font-weight: 700;
     }
+    
     .skill-tag-missing {
         display: inline-block;
-        background: rgba(255, 23, 68, 0.08);
-        color: #ff1744;
-        border: 1px solid rgba(255, 23, 68, 0.15);
-        padding: 4px 10px;
-        border-radius: 6px;
+        background: rgba(248, 113, 113, 0.16);
+        color: #f87171;
+        border: 1px solid rgba(248, 113, 113, 0.4);
+        padding: 5px 12px;
+        border-radius: 8px;
         margin: 3px;
         font-size: 0.85rem;
+        font-weight: 700;
     }
+    
     .skill-tag-bonus {
         display: inline-block;
-        background: rgba(108, 92, 231, 0.1);
-        color: #a29bfe;
-        border: 1px solid rgba(108, 92, 231, 0.2);
-        padding: 4px 10px;
-        border-radius: 6px;
+        background: rgba(192, 132, 252, 0.16);
+        color: #c084fc;
+        border: 1px solid rgba(192, 132, 252, 0.4);
+        padding: 5px 12px;
+        border-radius: 8px;
         margin: 3px;
         font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    /* Container Cards in Deep Forest Slate (#1f2c1f) */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background: #1f2c1f !important;
+        border: 1px solid rgba(197, 248, 108, 0.25) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4) !important;
     }
     
-    /* Table styling for requirement checks */
-    .req-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 10px;
+    /* Text inside cards */
+    [data-testid="stVerticalBlockBorderWrapper"] p, 
+    [data-testid="stVerticalBlockBorderWrapper"] span,
+    [data-testid="stVerticalBlockBorderWrapper"] label {
+        color: #e2f0e0 !important;
     }
-    .req-table th {
-        text-align: left;
-        padding: 10px;
-        background: rgba(255,255,255,0.02);
-        border-bottom: 2px solid rgba(255,255,255,0.06);
-        color: #a0a0b0;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-    .req-table td {
-        padding: 12px 10px;
-        border-bottom: 1px solid rgba(255,255,255,0.04);
+    
+    /* Score Breakdown Bar */
+    .score-breakdown-bar {
         font-size: 0.9rem;
+        color: #e2f0e0;
+        background: #142015;
+        padding: 12px 18px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(197, 248, 108, 0.3);
+        margin-bottom: 1.2rem;
     }
     
-    /* Custom progress bar */
-    .custom-progress {
-        height: 10px;
-        border-radius: 5px;
-        background: rgba(255, 255, 255, 0.05);
-        overflow: hidden;
-        margin-top: 8px;
-        border: 1px solid rgba(255,255,255,0.03);
+    .score-highlight-sem { color: #38bdf8; font-weight: 800; }
+    .score-highlight-skl { color: #C5F86C; font-weight: 800; }
+    .score-highlight-req { color: #fbbf24; font-weight: 800; }
+    .score-highlight-bon { color: #c084fc; font-weight: 800; }
+    
+    /* Custom Progress Bar Fill */
+    .stProgress > div > div > div > div {
+        background: linear-gradient(90deg, #C5F86C 0%, #34d399 100%) !important;
     }
-    .custom-progress-fill {
-        height: 100%;
-        background: linear-gradient(90deg, #00bfa5, #6c5ce7);
-        border-radius: 5px;
+    
+    /* Alert Banner */
+    .stAlert {
+        background: #1f2c1f !important;
+        border: 1.5px solid #C5F86C !important;
+        color: #ffffff !important;
+        border-radius: 14px !important;
     }
 </style>
 """, unsafe_allow_html=True)
 
-# ---- Sidebar Navigation & Controls ----
+# ---- Sidebar Controls ----
 with st.sidebar:
     st.image("https://img.icons8.com/nolan/96/artificial-intelligence.png", width=70)
-    st.title("HireHelper AI")
+    st.markdown("<h2 style='margin:0;'><span style='color:#ffffff;'>HireHelper</span> <span style='color:#C5F86C;'>AI</span></h2>", unsafe_allow_html=True)
     st.subheader("Navigation")
     
     menu = st.radio(
@@ -217,7 +331,6 @@ with st.sidebar:
     
     st.divider()
     
-    # Custom Weight Configuration
     st.subheader("⚙️ Scoring Configuration")
     st.info("Tune weights for the Hybrid Match Score. Scores dynamically normalize to sum up to 100%.")
     
@@ -226,7 +339,6 @@ with st.sidebar:
     w_req = st.slider("Requirements Validation Weight", 0.0, 1.0, st.session_state.weights.get("requirements", 0.20), 0.05)
     w_bon = st.slider("Bonus Skills Weight", 0.0, 1.0, st.session_state.weights.get("bonus", 0.05), 0.05)
     
-    # Calculate sum and normalize
     total_w = w_sem + w_skl + w_req + w_bon
     if total_w > 0:
         st.session_state.weights = {
@@ -247,11 +359,11 @@ with st.sidebar:
     st.divider()
     st.caption("🚀 Premium ATS v2.0 - Powered by Google Antigravity & LLMs")
 
-# ---- Main Layout / Header ----
+# ---- Main Layout Header ----
 st.markdown("""
 <div class="hero">
-    <h1>HireHelper AI</h1>
-    <h2>AI-Powered Hybrid Applicant Tracking System (ATS)</h2>
+    <h1><span class="brand-hirehelper">HireHelper</span> <span class="brand-ai">AI</span></h1>
+    <div class="hero-subtitle-badge">AI-Powered Hybrid Applicant Tracking System (ATS)</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -260,7 +372,7 @@ st.markdown("""
 # TAB 1: ATS DASHBOARD
 # ==========================================
 if menu == "📋 ATS Dashboard":
-    st.subheader("📂 Candidate Resumes Upload")
+    st.markdown("<h3>📂 Candidate Resumes Upload</h3>", unsafe_allow_html=True)
     
     uploaded_files = st.file_uploader(
         "Upload Resume PDFs to evaluate (Multiple files supported)",
@@ -270,7 +382,7 @@ if menu == "📋 ATS Dashboard":
         key="resume_uploader",
     )
     
-    st.subheader("📄 Job Description Requirements")
+    st.markdown("<h3>📄 Job Description Requirements</h3>", unsafe_allow_html=True)
     job_desc = st.text_area(
         "Paste the Job Description (include specific requirements like CGPA, Degree, Experience, and Skills)",
         height=200,
@@ -292,27 +404,24 @@ if menu == "📋 ATS Dashboard":
         else:
             with st.spinner("🧠 Processing Resumes... Running structured extraction, rule-matching, and semantic analysis."):
                 try:
-                    # Execute pipeline with custom weights
                     results = analyze_candidates(
                         job_description=job_desc,
                         uploaded_files=uploaded_files,
                         weights=st.session_state.weights
                     )
                     st.session_state.results = results
-                    st.session_state.chat_history = []  # reset chat for new runs
+                    st.session_state.chat_history = []
                     st.success("✅ Analysis completed successfully!")
                 except Exception as e:
                     st.error(f"❌ Pipeline failed: {e}")
                     logger.exception(e)
                     
-    # Render results if available
     if st.session_state.results:
         results = st.session_state.results
         
         st.divider()
-        st.subheader("📈 Screening Summary Analytics")
+        st.markdown("<h3>📈 Screening Summary Analytics</h3>", unsafe_allow_html=True)
         
-        # Calculate summary metrics
         total_candidates = len(results)
         top_score = max(c["hybrid_score"] for c in results)
         avg_score = round(sum(c["hybrid_score"] for c in results) / total_candidates, 1)
@@ -349,69 +458,68 @@ if menu == "📋 ATS Dashboard":
             """, unsafe_allow_html=True)
             
         st.divider()
-        st.subheader("🏆 Candidate Rankings")
+        st.markdown("<h3>🏆 Candidate Rankings</h3>", unsafe_allow_html=True)
         
         for candidate in results:
-            # Set badge style based on Match Level
             badge_icon = "🔴"
             match_lvl = candidate.get("Match Level", "")
+            badge_style = "background:rgba(239,68,68,0.18); border:1px solid #f87171; color:#f87171;"
+            
             if "Tier 1" in match_lvl or "Excellent" in match_lvl:
                 badge_icon = "🟢"
+                badge_style = "background:rgba(197,248,108,0.18); border:1px solid #C5F86C; color:#C5F86C;"
             elif "Tier 2" in match_lvl or "Good" in match_lvl:
                 badge_icon = "🟡"
+                badge_style = "background:rgba(245,158,11,0.18); border:1px solid #fbbf24; color:#fbbf24;"
             elif "Tier 3" in match_lvl or "Average" in match_lvl:
                 badge_icon = "🟠"
+                badge_style = "background:rgba(249,115,22,0.18); border:1px solid #fb923c; color:#fb923c;"
                 
-            # Render card using native Streamlit container
             with st.container(border=True):
-                # Header row
                 col_h1, col_h2 = st.columns([3, 1])
                 with col_h1:
-                    st.markdown(f"### {badge_icon} Rank #{candidate['Rank']} — {candidate['name']}")
-                    st.markdown(f"<span style='color:#a0a0b0; font-size:0.9rem;'>📄 File: {candidate['Resume']} | 📧 Email: {candidate['email']} | 📞 Phone: {candidate['phone']}</span>", unsafe_allow_html=True)
+                    st.markdown(f"### {badge_icon} Rank #{candidate['Rank']} — <span style='color:#C5F86C; font-weight:800;'>{candidate['name']}</span>", unsafe_allow_html=True)
+                    st.markdown(f"<span style='color:#b4d4b2; font-size:0.9rem;'>📄 <b>File:</b> <span style='color:#e2f0e0;'>{candidate['Resume']}</span> | 📧 <b>Email:</b> <span style='color:#e2f0e0;'>{candidate['email'] or 'N/A'}</span> | 📞 <b>Phone:</b> <span style='color:#e2f0e0;'>{candidate['phone'] or 'N/A'}</span></span>", unsafe_allow_html=True)
                 with col_h2:
-                    st.markdown(f"<div style='text-align:right; margin-top:5px;'><span style='background:rgba(255,255,255,0.05); padding:6px 12px; border-radius:8px; font-weight:bold; font-size:0.9rem;'>{candidate['Match Level']}</span></div>", unsafe_allow_html=True)
+                    st.markdown(f"<div style='text-align:right; margin-top:5px;'><span style='{badge_style} padding:7px 16px; border-radius:10px; font-weight:800; font-size:0.9rem;'>{candidate['Match Level']}</span></div>", unsafe_allow_html=True)
                 
-                # Overall Match Progress Bar
                 progress_val = max(0.0, min(1.0, float(candidate['hybrid_score']) / 100.0))
                 st.progress(progress_val)
                 
-                # Component scores details
                 req_display = f"{candidate['requirement_score']}%" if candidate.get('has_requirements', True) else "N/A (not specified)"
                 bonus_display = f"{candidate['bonus_score']}%" if candidate.get('has_bonus', True) else "N/A (not specified)"
                 skill_display = f"{candidate['skill_score']}%" if candidate.get('has_skills', True) else "N/A (not specified)"
+                
                 st.markdown(
-                    f"<div style='font-size:0.85rem; color:#b0b0c0; margin-bottom:1rem;'>"
-                    f"🧠 Semantic Similarity: <b>{candidate['semantic_score']}%</b> &nbsp;|&nbsp; "
-                    f"🛠️ Required Skills: <b>{skill_display}</b> &nbsp;|&nbsp; "
-                    f"📋 Hard Requirements: <b>{req_display}</b> &nbsp;|&nbsp; "
-                    f"🎁 Preferred Skills: <b>{bonus_display}</b>"
+                    f"<div class='score-breakdown-bar'>"
+                    f"🧠 <b>Semantic Similarity:</b> <span class='score-highlight-sem'>{candidate['semantic_score']}%</span> &nbsp;|&nbsp; "
+                    f"🛠️ <b>Required Skills:</b> <span class='score-highlight-skl'>{skill_display}</span> &nbsp;|&nbsp; "
+                    f"📋 <b>Hard Requirements:</b> <span class='score-highlight-req'>{req_display}</span> &nbsp;|&nbsp; "
+                    f"🎁 <b>Preferred Skills:</b> <span class='score-highlight-bon'>{bonus_display}</span>"
                     f"</div>", 
                     unsafe_allow_html=True
                 )
                 
                 st.divider()
                 
-                # Subcard content
                 col_d1, col_d2 = st.columns([1, 1])
                 with col_d1:
-                    # Skills Display
                     st.markdown("##### 🛠️ Key Skills Profile")
-                    st.markdown("**Required Skills Matched:**")
+                    st.markdown("<span style='color:#C5F86C; font-weight:700; font-size:0.92rem;'>Required Skills Matched:</span>", unsafe_allow_html=True)
                     if candidate["matched_skills"]:
                         tags = "".join(f"<span class='skill-tag-matched'>{s}</span>" for s in candidate["matched_skills"])
                         st.markdown(tags, unsafe_allow_html=True)
                     else:
                         st.write("_None matched_")
                         
-                    st.markdown("**Required Skills Missing:**")
+                    st.markdown("<span style='color:#f87171; font-weight:700; font-size:0.92rem;'>Required Skills Missing:</span>", unsafe_allow_html=True)
                     if candidate["missing_skills"]:
                         tags = "".join(f"<span class='skill-tag-missing'>{s}</span>" for s in candidate["missing_skills"])
                         st.markdown(tags, unsafe_allow_html=True)
                     else:
                         st.write("_None missing_")
                         
-                    st.markdown("**Bonus/Preferred Skills Matched:**")
+                    st.markdown("<span style='color:#c084fc; font-weight:700; font-size:0.92rem;'>Bonus/Preferred Skills Matched:</span>", unsafe_allow_html=True)
                     if candidate.get("matched_preferred"):
                         tags = "".join(f"<span class='skill-tag-bonus'>{s}</span>" for s in candidate["matched_preferred"])
                         st.markdown(tags, unsafe_allow_html=True)
@@ -419,7 +527,6 @@ if menu == "📋 ATS Dashboard":
                         st.write("_None matched_")
                         
                 with col_d2:
-                    # Requirements validation using a clean markdown table
                     st.markdown("##### 📋 Hard Requirements Validation")
                     active_req_checks = {k: v for k, v in candidate["requirement_checks"].items() if v.get("status") != "N/A"}
                     if active_req_checks and candidate.get("has_requirements", True):
@@ -434,18 +541,15 @@ if menu == "📋 ATS Dashboard":
                     
                 st.divider()
                 
-                # Expanders for Summaries & Interview Questions
                 with st.expander("📝 AI Resume Summary"):
                     st.markdown(candidate["Summary"])
                     
                 with st.expander("❓ Tailored Interview Questions"):
                     st.markdown(candidate["interview_questions"])
             
-        # Export Buttons
         st.divider()
-        st.subheader("📥 Export Screening Reports")
+        st.markdown("<h3>📥 Export Screening Reports</h3>", unsafe_allow_html=True)
         
-        # Prepare CSV Data
         csv_data = []
         for c in results:
             csv_data.append({
@@ -466,7 +570,6 @@ if menu == "📋 ATS Dashboard":
             })
         df_export = pd.DataFrame(csv_data)
         
-        # Export options columns
         e_col1, e_col2, e_col3 = st.columns(3)
         with e_col1:
             st.download_button(
@@ -485,7 +588,6 @@ if menu == "📋 ATS Dashboard":
                 use_container_width=True
             )
         with e_col3:
-            # Markdown Report Generation
             md_rep = "# HireHelper AI — Candidate Screening Report\n\n"
             md_rep += f"Generated on: {pd.Timestamp.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n"
             md_rep += "## Candidate Rankings\n"
@@ -534,14 +636,12 @@ elif menu == "⚖️ Candidate Comparison":
             cand_a = next(c for c in results if c["name"] == cand_a_name)
             cand_b = next(c for c in results if c["name"] == cand_b_name)
             
-            # Structured attributes table
             comp_data = compare_candidates_structured(cand_a, cand_b)
             df_comp = pd.DataFrame(comp_data)
             
             st.divider()
             st.markdown("##### 📊 Metric Matrix Comparison")
             
-            # Format comparison table visually
             st.dataframe(
                 df_comp,
                 hide_index=True,
@@ -573,27 +673,23 @@ elif menu == "💬 Recruiter Assistant":
                 "- *'Why is the top candidate ranked first?'*\n"
                 "- *'Summarize the education background of all candidates.'*")
         
-        # Display chat history
         for msg in st.session_state.chat_history:
             with st.chat_message(msg["role"]):
                 st.markdown(msg["content"])
                 
-        # Chat input
         question = st.chat_input("Ask a question about the candidates...")
         if question:
-            # Display user question
             with st.chat_message("user"):
                 st.markdown(question)
             st.session_state.chat_history.append({"role": "user", "content": question})
             
-            # Generate and display assistant answer
             with st.chat_message("assistant"):
                 with st.spinner("🤖 Analyzing pool..."):
                     answer = ask_recruiter_assistant(
                         question=question,
                         candidates_list=st.session_state.results,
                         job_description=st.session_state.job_description,
-                        chat_history=st.session_state.chat_history[:-1] # exclude current question
+                        chat_history=st.session_state.chat_history[:-1]
                     )
                     st.markdown(answer)
             st.session_state.chat_history.append({"role": "assistant", "content": answer})
@@ -605,7 +701,6 @@ elif menu == "💬 Recruiter Assistant":
 elif menu == "📜 Analysis History":
     st.subheader("📜 Saved Analysis Runs")
     
-    # Reload listings
     runs = get_all_runs()
     
     if not runs:
@@ -632,7 +727,7 @@ elif menu == "📜 Analysis History":
                     st.session_state.results = run_details["candidates"]
                     st.session_state.job_description = run_details["meta"]["job_description"]
                     st.session_state.active_run_id = run_id
-                    st.session_state.chat_history = []  # reset chat history
+                    st.session_state.chat_history = []
                     st.success(f"✅ Loaded Run #{run_id} successfully! You can view rankings in the 'ATS Dashboard' tab, compare in the 'Candidate Comparison' tab, or chat in the 'Recruiter Assistant' tab.")
                     st.rerun()
                     
