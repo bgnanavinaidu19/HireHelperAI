@@ -3,7 +3,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-print("API Key:", os.getenv("GOOGLE_API_KEY")[:12])
+key = os.getenv("OPENROUTER_API_KEY")
 
-print("GOOGLE_API_KEY env exists:", os.getenv("GOOGLE_API_KEY") is not None)
-print("GOOGLE_API_KEY starts with:", os.getenv("GOOGLE_API_KEY")[:3])
+if key:
+    print("OPENROUTER_API_KEY exists:", True)
+    print("Key prefix:", key[:12] + "...")
+else:
+    print("❌ OPENROUTER_API_KEY is missing from environment!")

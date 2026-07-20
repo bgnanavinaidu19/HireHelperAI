@@ -1,136 +1,82 @@
-from modules.summary_generator import generate_resume_summary
-from modules.skill_matcher import extract_required_skills, match_skills
-from modules.resume_parser import extract_text_from_pdf
-from modules.embeddings import generate_embedding
-from modules.faiss_index import create_faiss_index
-from modules.candidate_ranker import rank_candidates
-
 import os
-import faiss
-import numpy as np
+import json
+from modules.pipeline import analyze_candidates
 
-# -------------------------------
-# Folder containing resumes
-# -------------------------------
-resume_folder = "resumes"
-
-resume_texts = []
-embeddings = []
-resume_names = []
-
-# -------------------------------
-# Read all PDF resumes
-# -------------------------------
-for file in os.listdir(resume_folder):
-    if file.endswith(".pdf"):
-        pdf_path = os.path.join(resume_folder, file)
-
-        text = extract_text_from_pdf(pdf_path)
-        embedding = generate_embedding(text)
-
-        resume_texts.append(text)
-        embeddings.append(embedding)
-        resume_names.append(file)
-
-# -------------------------------
-# Create FAISS Index
-# -------------------------------
-index = create_faiss_index(embeddings)
-
-print("✅ FAISS Index Created Successfully!")
-print("Number of resumes indexed:", index.ntotal)
-
-# -------------------------------
-# Job Description
-# -------------------------------
+# Define test job description with specific structured requirements
 job_description = """
-Job Title: Java Backend Developer
+Job Title: Senior Python & Backend Developer
 
 Required Skills:
-- Java
+- Python
 - Spring Boot
 - REST APIs
 - SQL
 - AWS
-- Microservices
 - Git
 - Docker
 
 Preferred Skills:
 - Kubernetes
-- CI/CD
 - Linux
+- Node.js
 
-Experience:
-0-2 years
-
-Responsibilities:
-Develop scalable backend APIs using Java and Spring Boot.
-Work with SQL databases and deploy applications on AWS.
-Collaborate with frontend developers and write clean, maintainable code.
+Requirements:
+- Degree: Bachelor's
+- CGPA: >= 7.5
+- Experience: 2+ years
+- Graduation Year: >= 2020
 """
-required_skills = extract_required_skills(job_description)
 
-# -------------------------------
-# Generate Job Embedding
-# -------------------------------
-job_embedding = generate_embedding(job_description).astype("float32")
+# Gather local test resumes
+resume_folder = "resumes"
+resume_paths = []
+for file in os.listdir(resume_folder):
+    if file.endswith(".pdf"):
+        resume_paths.append(os.path.join(resume_folder, file))
 
-job_embedding = np.expand_dims(job_embedding, axis=0)
+if not resume_paths:
+    print("❌ No resumes found in 'resumes/' folder. Please add resume PDFs first.")
+    exit(1)
 
-# Normalize for Cosine Similarity
-faiss.normalize_L2(job_embedding)
+print(f"🔍 Found {len(resume_paths)} test resume(s): {resume_paths}")
+print("🚀 Starting analysis using new Hybrid ATS Pipeline...\n")
 
-# -------------------------------
-# Search FAISS Index
-# -------------------------------
-similarities, indices = index.search(job_embedding, 3)
+# Run analysis
+results = analyze_candidates(job_description, resume_paths)
 
-# -------------------------------
-# Rank Candidates
-# -------------------------------
-results = rank_candidates(indices, similarities, resume_names)
+print("\n" + "="*80)
+print("🏆 HYBRID ATS PIPELINE RESULTS")
+print("="*80 + "\n")
 
-print("\n========== AI Resume Summary ==========\n")
+for cand in results:
+    print(f"Rank #{cand['Rank']}: {cand['name']}")
+    print(f"📄 File: {cand['Resume']}")
+    print(f"📧 Email: {cand['email']} | 📞 Phone: {cand['phone']}")
+    print(f"⭐ Match Level: {cand['Match Level']}")
+    print(f"📊 Scores Breakdown:")
+    print(f"   - Overall Hybrid Score:    {cand['hybrid_score']}%")
+    print(f"   - Semantic Similarity:     {cand['semantic_score']}%")
+    print(f"   - Skill Match Score:       {cand['skill_score']}%")
+    print(f"   - Requirement Match Score: {cand['requirement_score']}%")
+    print(f"   - Bonus Skills Score:      {cand['bonus_score']}%")
+    print()
+    
+    print("✅ Matched Required Skills:")
+    print(f"   {', '.join(cand['matched_skills']) if cand['matched_skills'] else 'None'}")
+    print("❌ Missing Required Skills:")
+    print(f"   {', '.join(cand['missing_skills']) if cand['missing_skills'] else 'None'}")
+    
+    print("\n📝 Requirement Validation Checks:")
+    for req_name, check in cand['requirement_checks'].items():
+        status_icon = "🟢 PASS" if check['status'] == "PASS" else ("🔴 FAIL" if check['status'] == "FAIL" else "⚪ N/A")
+        print(f"   - {req_name.upper():<16}: {status_icon:<7} ({check['details']})")
+        
+    print("\n💡 Sample Interview Questions:")
+    # Print first few lines of generated questions
+    q_lines = cand['interview_questions'].split("\n")
+    for line in q_lines[:8]:
+        print(f"   {line}")
+    print("   ...")
+    print("-" * 80 + "\n")
 
-summary = generate_resume_summary(
-    resume_texts[0],
-    job_description
-)
-
-print(summary)
-# -------------------------------
-# Display Results
-# -------------------------------
-print("\n========== Candidate Ranking ==========\n")
-
-for candidate in results:
-
-    resume_name = candidate["Resume"]
-
-    # Find corresponding resume text
-    resume_index = resume_names.index(resume_name)
-    resume_text = resume_texts[resume_index]
-
-    matched, missing = match_skills(resume_text, required_skills)
-
-    print(f"🏆 Rank: {candidate['Rank']}")
-    print(f"📄 Resume: {candidate['Resume']}")
-    print(f"📊 Similarity Score: {candidate['Similarity Score']}%")
-    print(f"⭐ Match Level: {candidate['Match Level']}")
-
-    print("\n✅ Matched Skills:")
-    if matched:
-        for skill in matched:
-            print(f"   ✔ {skill}")
-    else:
-        print("   None")
-
-    print("\n❌ Missing Skills:")
-    if missing:
-        for skill in missing:
-            print(f"   ✘ {skill}")
-    else:
-        print("   None")
-
-    print("-" * 60)
+print("✅ Integration test completed successfully. Check 'app.log' for detailed step-by-step logs.")

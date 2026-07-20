@@ -23,6 +23,8 @@ def extract_text_from_pdf(pdf_source):
     # If an uploaded file is passed
     else:
         pdf_bytes = pdf_source.read()
+        if hasattr(pdf_source, "seek"):
+            pdf_source.seek(0)
         document = fitz.open(stream=pdf_bytes, filetype="pdf")
 
     for page in document:

@@ -1,12 +1,22 @@
 import os
 from dotenv import load_dotenv
-from google import genai
+from openai import OpenAI
+from modules.config import OPENROUTER_API_KEY, OPENROUTER_BASE_URL, LLM_MODEL
 
 load_dotenv()
 
-client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
+client = OpenAI(
+    base_url=OPENROUTER_BASE_URL,
+    api_key=OPENROUTER_API_KEY
+)
 
-print("Available Models:\n")
+print(f"Testing LLM connection with configured model '{LLM_MODEL}' via OpenRouter...")
 
-for model in client.models.list():
-    print(model.name)
+try:
+    response = client.chat.completions.create(
+        model=LLM_MODEL,
+        messages=[{"role": "user", "content": "Respond with 'API Connection Successful!'"}]
+    )
+    print("Response:", response.choices[0].message.content.strip())
+except Exception as e:
+    print("❌ Error connecting to OpenRouter API:", e)
